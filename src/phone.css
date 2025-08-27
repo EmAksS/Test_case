@@ -1,0 +1,164 @@
+@media (max-width: 768px) {
+
+
+    body.lock{
+        overflow: hidden;
+    }
+
+    .phone{
+        display: flex;
+    }
+
+    h1{
+        font-size: 2.5em !important;
+    }
+
+    #m_chapter{
+        background-size: 100% 720px;
+        background-repeat: no-repeat;
+        
+    }
+    #m_chapter::before{
+        height: 720px;
+    }
+
+    #m_chapter h1{
+        width: 90%;
+    }
+
+    .more{
+        width: 100%;
+    }
+
+    .button_container{
+        margin-top: 8px;
+        margin-bottom: 8px;
+    }
+
+    .button_container > *{
+        width: 100%;
+    }
+
+    .w_blocks > li{
+        border-radius: 15px;
+        box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.5);
+    }
+
+    header > *, article > *, footer > * {
+        margin: 0px 24px;
+    }
+
+    .container,
+    ul:not(.card_info), .button_container{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .info_box > li{
+        min-height: 180px;
+    }
+
+    .icard > p{
+        font-size: 0.95em;
+    }
+
+    .container > *,
+    ul:not(.card_info) > *,
+    .cards > li{
+        width: 100% !important;
+    }
+
+    .description{
+        width: 80%;
+    }
+
+    #hat{
+        border-bottom: none;
+    }
+
+    aside, nav, .hide{
+        display: none;
+    }
+
+    ol{
+        font-size: 1.5em;
+    }
+
+    #policy > a{
+        align-self: center;
+    }
+
+    #end{
+        text-align: center;
+    }
+
+    nav{
+        flex-direction: column;
+        align-items: center;
+        flex-grow: 1;
+        opacity: 0;
+        transition: opacity 0.45s ease-out;
+    }
+
+    nav.phone{
+        opacity: 1;
+    }
+
+
+    nav > ul{
+        flex-grow: 0;
+        gap: 16px;
+    }
+
+    header{
+        min-height: 72px;
+        height: 1%;
+        transition: height 0.45s ease-out;
+    }
+
+
+    .fixed{
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        width: 100%;
+        height: 100%;
+    }
+
+    #menu_ham{
+        display: flex;
+        align-items: center;
+        background: rgb(245,229,213);
+    }
+
+}
+
+
+
+.hamb_line {
+    border-radius: 16px;
+    background: rgb(18,30,42);
+    display: block;
+    height: 3px;
+    position: relative;
+    width: 21px;
+    margin: 0 auto;
+ 
+} /* Style span tag */
+ 
+.hamb_line::before,
+.hamb_line::after{
+    border-radius: 24px;
+    background: rgb(18,30,42);
+    content: '';
+    display: block;
+    height: 100%;
+    position: absolute;
+    width: 100%;
+}
+.hamb_line::before{
+    top: 8px;
+}
+.hamb_line::after{
+    top: -8px;
+}
