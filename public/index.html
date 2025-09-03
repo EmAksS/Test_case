@@ -9,115 +9,168 @@
 </head>
 <body>
 
-    
-<header class="white">
-            <div id="hat">
+    <header class="header">
+        <div class="content">
+            <div class="header__hat flex_distance">
                 
-                <div id="logo">
-                    <div>Ключ к лучшей недвижимости Крыма!</div>
-                </div>
-                <button class="download smooth hide">
-                    Скачать ТОП-5 инвест приложений в Крыму
-                </button>
-                <a class="hide">
-                    Telegram
+                <a class="logo" href="#">
+                    <img src="./images/icons/logo.svg">
+                    <div class="logo__name">
+                        <p>Ключ к лучшей недвижимости Крыма!</p>
+                    </div>
                 </a>
-                <div class="hide">
-                    <p>Пн-Пт: с 9 до 18</p>
-                    <div><p>+7 (999) 999-99-99</p></div>
+                <button class="header__hat download phone__hide">
+                    <img src="./images/icons/download.svg">
+                    <p>Скачать ТОП-5 инвест приложений в Крыму</p>
+                </button>
+                <a class="header__hat__telegram phone__hide">
+                    <img src="./images/icons/telegram_logo.svg">
+                    <div class="header__hat__telegram__text">
+                        <p class="montserat">Telegram</p>
+                        <p class="montserat">Задать вопрос</p>
+                    </div>
+                </a>
+                <div class="header__hat__work  phone__hide">
+                    <div class="header__hat__work__time">
+                        <span class="header__hat__work__circle"></span>
+                        <p class="montserat">Пн-Пт: с 9:00 до 18:00</p>
+                    </div>
+                    <a>
+                        <img src="./images/icons/phone.svg">
+                        <p>+7 (999) 999-99-99</p>
+                    </a>
                 </div>
-                <button id="menu_ham" class="phone"><span class="hamb_line"></span></button>
-
+                <button id="menu_ham" class="phone__display header__burger"><span class="hamb_line"></span></button>
+    
             </div>
-            <nav>
-                <ul>
-                    <li><a class="lined">О компании</a></li>
-                    <li><a>Команда</a></li>
-                    <li><a>Каталог</a></li>
-                    <li><a>Комплексы</a></li>
-                    <li><a>Онлайн-эксурсия</a></li>
-                    
-                </ul>
-                
-                <div></div>
-                <button class="light">Получить инвестиционный расчет</button>
-            </nav>
-
-        </header>
-        <main class="main">
-            <article id="m_chapter">
-                <h1>Инвестируйте в курортную недвижимость крыма с доходностью от 15% годовых</h1>
-                <aside id="decoration">
-                    <p>Квартира у моря, которая зарабатывает для вас <b>12-15%</b> в год</p>
-                    <div id="ribbon"></div>
-                </aside>
-                <div class="description">Полное сопровождение, юридическая прозрачность, доход с аренды и роста стоимости</div>
-                <div class="button_container flex_distance">
+    
+            <div class="line phone__hide"></div>
+    
+            <div class="header__navigation flex_distance">
+                <nav>
+                    <ul class="flex_distance">
+                        <li><a href="#offer">О компании</a></li>
+                        <li><a href="#investition">Команда</a></li>
+                        <li><a href="#strategy">Каталог</a></li>
+                        <li><a href="#object">Комплексы</a></li>
+                        <li><a href="#faq">Онлайн-эксурсия</a></li>
+                    </ul>
+                </nav>
+                <div class="header__navigation__end">
+                    <div class="header__navigation__end__mes phone__display">
+                        <a class="img_box"><img src="./images/icons/socials_1.svg"></a>
+                        <a class="img_box"><img src="./images/icons/socials_2.svg"></a>
+                        <a class="img_box"><img src="./images/icons/socials_3.svg"></a>
+                        <a class="img_box"><img src="./images/icons/socials_4.svg"></a>    
+                    </div>
                     <button class="light">Получить инвестиционный расчет</button>
-                    <button class="transparant">Скачать презентацию с расчетом доходностей</button>
                 </div>
-                <ul class="w_blocks">
+                
+            </div>
+        </div>
+        
+    </header>
+    
+    <main class="main">
+        <section id="offer" class="img_box offer">
+            <img class="background" src="./images/pages/offer/Offer.webp">
+            <div class="overlay"></div>
+            
+            <div class="content">
+                <div class="offer__info">
+                    <div class="offer__info__naming">
+                        <h1>Инвестируйте в курортную недвижимость крыма с доходностью от 15% годовых</h1>
+                        <div class="offer__info__description">Полное сопровождение, юридическая прозрачность, доход с аренды и роста стоимости</div>
+                    </div>
+                    <div class="offer__buttons">
+                        <button class="light"><p>Получить инвестиционный расчет</p></button>
+                        <button class="transparent">
+                            <p class="phone__hide">Скачать презентацию с расчетом доходностей</p>
+                            <p class="phone__display">Скачать презентацию с доходностью</p>
+                        </button>
+                    </div>
+                    
+                </div>
+                
+                <aside class="offer__ribbon phone__hide">
+                    <p class="offer__ribbon__text">Квартира у моря, которая зарабатывает для вас <span class="montserat">12-15%</span> в год</p>
+                    <div class="offer__ribbon__down"></div>
+                </aside>
+                
+                <ul class="offer__blocks flex_distance">
                     <li>
+                        <img src="./images/icons/carbon_security.svg">
                         <p>Кто хочет уйти от банков и фондового рынка</p>
                     </li>
                     <li>
+                        <img src="./images/icons/solar_chart-linear.svg">
                         <p>Кто хочет сохранить и умножить капитал</p>
                     </li>
                     <li>
+                        <img src="./images/icons/solar_crown-linear.svg">
                         <p>Кто ищет надежную недвижимость в РФ</p>
                     </li>
                     <li>
+                        <img src="./images/icons/proicons_beach.svg">
                         <p>Кто ценит локацию и ликвидность</p>
                     </li>
                 </ul>
-            </article>
-            <article id="investition">
-                <h1>Почему это предложение - инвестиция, а не проcто недвижимость. Почему Крым выгодная инвестиция</h1>
-                <div class="content">
-                    <div class="container">
-                        <div class="h_layer">
-                            <a id="img1" class="smooth icard">
-                                <img src="./public/icard1.jpg" class="smooth">
-                                <div class="darker smooth"></div>
-                                <p class="smooth">Рост цен в Крыму 50% за последние 3 года</p>
-                            </a>
-                            <a id="img2" class="smooth icard">
-                                <img src="./public/icard2.jpg" class="smooth">
-                                <div class="darker smooth"></div>
-                                <p class="smooth">Доходность от аренды - 14% в топ-локациях</p>
-                            </a>
-                            <a id="img3" class="smooth icard">
-                                <img src="./public/icard3.jpg" class="smooth">
-                                <div class="darker smooth"></div>
-                                <p class="smooth">Турпоток: ежегодный прирост туристов на 15+%. 6+ млн человек в 2024</p>
-                            </a>
-                        </div>
-                        <div class="v_layer">
-                            <a id="img4" class="smooth icard">
-                                <img src="./public/icard4.jpg" class="smooth">
-                                <div class="darker smooth"></div>
-                                <p class="smooth">Объекты по 214-ФЗ с эскроу-счетами</p>
-                            </a>
-                            <a id="img5" class="smooth icard">
-                                <img src="./public/icard5.jpg" class="smooth">
-                                <div class="darker smooth"></div>
-                                <p class="smooth">Дефицит качетсвенного жилья - высокая арендная доходность</p>
-                            </a>
+            </div>
+        </section>
+        <section id="investition" class="investition">
+            <div class="content">
+                <h2>Почему это предложение - инвестиция, а не проcто недвижимость. Почему Крым выгодная инвестиция</h2>
+                <div class="investition__grid">
+                    <a id="investition__grid__block1" class="smooth investition__grid__block img_box">
+                        <img src="./images/pages/investition/investition_block1.webp" class="smooth">
+                        <h3 class="smooth">
+                            <p class="phone__hide">Рост цен в Крыму 50% за последние 3 года</p>
+                            <p class="phone__display">Рост цен в Крыму - 50% за последние 3 года</p>
+                        </h3>
+                    </a>
+                    <a id="investition__grid__block2" class="smooth investition__grid__block img_box">
+                        <img src="./images/pages/investition/investition_block2.webp" class="smooth">
+                        <h3 class="smooth">
+                            <p>Доходность от аренды - 14% в топ-локациях</p>
+                        </h3>
+                    </a>
+                    <a id="investition__grid__block3" class="smooth investition__grid__block img_box">
+                        <img src="./images/pages/investition/investition_block3.webp" class="smooth">
+                        <h3 class="smooth">
+                            <p class="phone__hide">Турпоток: ежегодный прирост туристов на 15+%. 6+ млн человек в 2024</p>
+                            <p class="phone__display">Ежегодный прирост туристов на 15+%</p>
+                        </h3>
+                    </a>
+                    <a id="investition__grid__block4" class="smooth investition__grid__block img_box">
+                        <img src="./images/pages/investition/investition_block4.webp" class="smooth">
+                        <h3 class="smooth">
+                            <p>Объекты по 214-ФЗ с эскроу-счетами</p>
+                        </h3>
+                    </a>
+                    <a id="investition__grid__block5" class="smooth investition__grid__block img_box">
+                        <img src="./images/pages/investition/investition_block5.webp" class="smooth">
+                        <h3 class="smooth">
+                            <p class="phone__hide">Дефицит качетсвенного жилья - высокая арендная доходность</p>
+                            <p class="phone__display">Высокая арендная доходность</p>
+                        </h3>
+                    </a>
 
-                            <a id="img6" class="smooth icard">
-                                <img src="./public/icard6.jpg" class="smooth">
-                                <div class="darker smooth"></div>
-                                <p class="smooth">Политическая и юридическая стабильность для резидентов РФ</p>
-                            </a>
-                        </div>
-                    </div>
-                    <button id="compare" class="light">Сравнить с другими регионами</button>
+                    <a id="investition__grid__block6" class="smooth investition__grid__block img_box">
+                        <img src="./images/pages/investition/investition_block6.webp" class="smooth">
+                        <h3 class="smooth">
+                            <p class="phone__hide">Политическая и юридическая стабильность для резидентов РФ</p>
+                            <p class="phone__display">Политическая и юридическая стабильность</p>
+                        </h3>
+                    </a>
                 </div>
-            </article>
-            <article id="strategy" class="blue_art">
-                <h1>Как вы зарабатываете: 3 инвестиционные стратегии</h1>
-                <div class="content">
-                    <div class="container">
+                <button id="compare" class="light phone__hide"><p>Сравнить с другими регионами</p></button>
+            </div>
+        </section>
+        <section id="strategy" class="blue_sect strategy">
+            <div class="content">
+                <h2>Как вы зарабатываете: 3 инвестиционные стратегии</h2>
+                <div class="flex_distance">
+                    <div class="strategy__info">
                         <ol>
                             <li>
                                 <h3>Арендный доход</h3>
@@ -131,175 +184,442 @@
                                 <h3>Долгосрочное владение с капитализацией</h3>
                                 <p>Рост + аренда + переуступка</p>
                             </li>
-                            <button class="light hide">Выбрать стратегию и расчитать доход</button>
                         </ol>
-                        <img class="smooth" src="./public/side1.jpg">
+                        <button class="light phone__hide"><p>Выбрать стратегию и расчитать доход</p></button>
+                    </div>
+                    
+                    <div class="strategy__img smooth img_box">
+                        <img class="smooth" src="./images/pages/strategy/strategy.webp">
                     </div>
                 </div>
-            </article>
-            <article id="object">
-                <h1>Выберете объект под вашу инвестиционную стратегию</h1>
-                <div class="content">
-                    <ul class="choose flex_distance hide">
-                        <li class="active smooth bordered">MoreYalta</li>
-                        <li class="smooth bordered">Новая Керкенида</li>
-                        <li class="smooth bordered">Лайнер</li>
-                        <li class="smooth bordered">Массандра парк</li>
-                    </ul>
-                    <ul class="cards">
-                        <li class="smooth bordered">
-                            <div class="images smooth bordered">
-                                <img class="smooth" src="public/jk.jpg">
-                            </div>
-                            <ul class="card_info flex_distance">
-                                <li class="smooth bordered">Старт продаж</li>
-                                <li class="smooth bordered">Вид на море</li>
-                                <li class="smooth bordered">Сдается под управление</li>
-                            </ul>
-                            <h4> ЖК "MoreYalta", 145 м, 4 этаж</h4>
-                            <div class="price">от 15 700 руб</div>
-                            <button class="light">Узнать доходность проекта</button>
-                        </li>
-                        <li class="smooth bordered">
-                            <div class="images smooth bordered">
-                                <img class="smooth" src="public/jk.jpg">
-                            </div>
-                            <ul class="card_info flex_distance">
-                                <li class="smooth bordered">Старт продаж</li>
-                                <li class="smooth bordered">Вид на море</li>
-                                <li class="smooth bordered">Сдается под управление</li>
-                            </ul>
-                            <h4> ЖК "MoreYalta", 145 м, 4 этаж</h4>
-                            <div class="price">от 15 700 руб</div>
-                            <button class="light">Узнать доходность проекта</button>
-                        </li>
-                        <li class="smooth bordered">
-                            <div class="images smooth bordered">
-                                <img class="smooth" src="public/jk.jpg">
-                            </div>
-                            <ul class="card_info flex_distance">
-                                <li class="smooth bordered">Старт продаж</li>
-                                <li class="smooth bordered">Вид на море</li>
-                                <li class="smooth bordered">Сдается под управление</li>
-                            </ul>
-                            <h4> ЖК "MoreYalta", 145 м, 4 этаж</h4>
-                            <div class="price">от 15 700 руб</div>
-                            <button class="light">Узнать доходность проекта</button>
-                        </li>
-                    </ul>
-                    <button class="more brown">Показать еще</button>
-                </div>
+            </div>
+        </section>
+        <section id="object" class="object">
+            <div class="content">
+                <h2>Выберете объект под вашу инвестиционную стратегию</h2>
+                <div class="object__choose">
 
-            </article>
-            <article id="questions">
-                <h1>Часто задаваемые вопросы</h1>
-                <div class="content container">
-                    <div class="qlayer">
-                        <details class="smooth blue_art">
-                            <summary>Как оформляется сделка?</summary>
-                            <p>Здесь должен быть какой-то текст</p>
+                    <div class="object__choose__header phone__display">
+                        <p></p>
+                        <span class="object__choose__arrow"><img src="./images/icons/uil_arrow_white.svg"></span>
+                    </div>
+
+                    <ul class="object__choose__body hide">
+                        <li class="object__choose__layer">
+                            <input id="moreYalta" type="radio" value="MoreYalta" class="object__choose__radio" name="object__type" checked>
+                            <label for="moreYalta">MoreYalta</label>
+                        </li>
+                        <li class="object__choose__layer">
+                            <input id="newKerk" type="radio" value="Новая Керкинитида" class="object__choose__radio" name="object__type">
+                            <label for="newKerk" >Новая Керкинитида</label>
+                        </li>
+                        <li class="object__choose__layer">
+                            <input id="liner" type="radio" value="Лайнер" class="object__choose__radio" name="object__type">
+                            <label for="liner">Лайнер</label>
+                        </li>
+                        <li class="object__choose__layer">
+                            <input id="masPark" type="radio" value="Массандра парк" class="object__choose__radio" name="object__type">
+                            <label for="masPark">Массандра парк</label>
+                        </li>
+                        <li class="object__choose__layer">
+                            <input id="newLiv" type="radio" value="Новая Ливадия" class="object__choose__radio" name="object__type">
+                            <label for="newLiv">Новая Ливадия</label>
+                        </li>
+                        <li class="object__choose__layer">
+                            <input id="kdMasPark" type="radio" value="КД Массандра парк" class="object__choose__radio" name="object__type">
+                            <label for="kdMasPark">КД Массандра парк</label>
+                        </li>
+                        <li class="object__choose__layer">
+                            <input id="parkRes" type="radio" value="Парковая резиденция" class="object__choose__radio" name="object__type">
+                            <label for="parkRes">Парковая резиденция</label>
+                        </li>
+                        <li class="object__choose__layer">
+                            <input id="crimeaRes" type="radio" value="Крымская резиденция" class="object__choose__radio" name="object__type"> 
+                            <label for="crimeaRes">Крымская резиденция</label>
+                        </li>
+                        <li class="object__choose__layer">
+                            <input id="aqvaPark" type="radio" value="Аквамарин Парк" class="object__choose__radio" name="object__type">
+                            <label for="aqvaPark">Аквамарин Парк</label>
+                        </li>
+                    </ul>
+                </div>
+                
+                <ul class="cards" data-max-visible="3">
+                     <li data-group="MoreYalta">
+                        <article class="card smooth" >
+                            <div class="card__images img_box smooth">
+                                <img class="smooth" src="./images/pages/investition/investition_block6.webp">
+                            </div>
+                            <div class="card__info">
+                                <div class="card__info__description">
+                                    <div>
+                                        <ul class="card__info__description__params">
+                                            <li class="smooth ">Старт продаж</li>
+                                            <li class="smooth ">Вид на море</li>
+                                            <li class="smooth ">Сдается под управление</li>
+                                        </ul>
+                                        <div class="line"></div>
+                                    </div>
+                                    
+                                    <div class="card__info__description__text">
+                                        <h3> ЖК "MoreYalta", 145 м, 4 этаж</h4>
+                                        <p class="montserat">Полный адрес квартиры, включая название ЖК, может поместиться в две строки</p>
+                                    </div>
+                                    <div class="line"></div>
+                                </div>
+                                <div class="card__info__income">
+                                    <div class="card__info__income__price">
+                                        <p>от 15 700 000 ₽</p>
+                                        <span>От 15% годовых</span>
+                                    </div>
+                                    <button class="light"><p>Узнать доходность проекта</p></button>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                    <li data-group="MoreYalta">
+                        <article class="card smooth" >
+                            <div class="card__images img_box smooth">
+                                <img class="smooth" src="./images/pages/strategy/strategy.webp">
+                            </div>
+                            <div class="card__info">
+                                <div class="card__info__description">
+                                    <div>
+                                        <ul class="card__info__description__params">
+                                            <li class="smooth ">Старт продаж</li>
+                                            <li class="smooth ">Вид на море</li>
+                                            <li class="smooth ">Сдается под управление</li>
+                                        </ul>
+                                        <div class="line"></div>
+                                    </div>
+                                    
+                                    <div class="card__info__description__text">
+                                        <h3> ЖК "MoreYalta", 145 м, 4 этаж</h4>
+                                        <p class="montserat">Полный адрес квартиры, включая название ЖК, может поместиться в две строки</p>
+                                    </div>
+                                    <div class="line"></div>
+                                </div>
+                                <div class="card__info__income">
+                                    <div class="card__info__income__price">
+                                        <p>от 15 700 000 ₽</p>
+                                        <span>От 15% годовых</span>
+                                    </div>
+                                    <button class="light"><p>Узнать доходность проекта</p></button>
+                                </div>
+                            </div>
+                        </article> 
+                    </li>
+                    <li data-group="MoreYalta">
+                        <article class="card smooth" >
+                            <div class="card__images img_box smooth">
+                                <img class="smooth" src="./images/pages/investition/investition_block6.webp">
+                            </div>
+                            <div class="card__info">
+                                <div class="card__info__description">
+                                    <div>
+                                        <ul class="card__info__description__params">
+                                            <li class="smooth ">Старт продаж</li>
+                                            <li class="smooth ">Вид на море</li>
+                                            <li class="smooth ">Сдается под управление</li>
+                                        </ul>
+                                        <div class="line"></div>
+                                    </div>
+                                    
+                                    <div class="card__info__description__text">
+                                        <h3> ЖК "MoreYalta", 145 м, 4 этаж</h4>
+                                        <p class="montserat">Полный адрес квартиры, включая название ЖК, может поместиться в две строки</p>
+                                    </div>
+                                    <div class="line"></div>
+                                </div>
+                                <div class="card__info__income">
+                                    <div class="card__info__income__price">
+                                        <p>от 15 700 000 ₽</p>
+                                        <span>От 15% годовых</span>
+                                    </div>
+                                    <button class="light"><p>Узнать доходность проекта</p></button>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                    <li data-group="MoreYalta">
+                        <article class="card smooth">
+                            <div class="card__images img_box smooth">
+                                <img class="smooth" src="./images/pages/investition/investition_block6.webp">
+                            </div>
+                            <div class="card__info">
+                                <div class="card__info__description">
+                                    <div>
+                                        <ul class="card__info__description__params">
+                                            <li class="smooth ">Старт продаж</li>
+                                            <li class="smooth ">Вид на море</li>
+                                            <li class="smooth ">Сдается под управление</li>
+                                        </ul>
+                                        <div class="line"></div>
+                                    </div>
+                                    
+                                    <div class="card__info__description__text">
+                                        <h3> ЖК "MoreYalta", 145 м, 4 этаж</h4>
+                                        <p class="montserat">Полный адрес квартиры, включая название ЖК, может поместиться в две строки</p>
+                                    </div>
+                                    <div class="line"></div>
+                                </div>
+                                <div class="card__info__income">
+                                    <div class="card__info__income__price">
+                                        <p>от 15 700 000 ₽</p>
+                                        <span>От 15% годовых</span>
+                                    </div>
+                                    <button class="light"><p>Узнать доходность проекта</p></button>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                </ul>
+                <button class="more brown">Показать еще</button>
+            </div>
+        </section>
+        <section id="faq" class="faq">
+            <div class="content">
+                <h2>Часто задаваемые вопросы</h2>
+                <div class="flex_distance">
+                    <div class="faq__layer">
+                        <details class="smooth blue_sect">
+                            <summary>
+                                <div class="faq__layer__naming">
+                                    <img src="./images/icons/fluent_question-20-regular.svg">
+                                    <h3>Как оформляется сделка?</h3>
+                                </div>
+                                <img src="./images/icons/uil_arrow.svg">
+                            </summary>
+                            <div class="faq__layer__content">
+                                <div class="line"></div>
+                                <p>Lorem ipsum dolor sit amet consectetur. Proin viverra ultricies lectus gravida at varius ornare facilisis. Lectus leo fermentum ultrices lobortis. Pretium a egestas mauris duis pellentesque. Lectus ultrices vestibulum ut proin scelerisque et. Condimentum neque mattis sed suspendisse varius habitasse. Neque integer pulvinar quis nascetur etiam sagittis auctor proin. Mauris lacus vitae in auctor.</p>
+                            </div>
                         </details>
-                        <details class="smooth blue_art">
-                            <summary>Как начисляется доход?</summary>
-                            <p>Здесь должен быть какой-то текст</p>
+                        <details class="smooth blue_sect">
+                            <summary>
+                                <div class="faq__layer__naming">
+                                    <img src="./images/icons/fluent_question-20-regular.svg">
+                                    <h3>Как начисляется доход</h3>
+                                </div>
+                                <img src="./images/icons/uil_arrow.svg">
+                            </summary>
+                            <div class="faq__layer__content">
+                                <div class="line"></div>
+                                <p>Lorem ipsum dolor sit amet consectetur. Proin viverra ultricies lectus gravida at varius ornare facilisis. Lectus leo fermentum ultrices lobortis. Pretium a egestas mauris duis pellentesque. Lectus ultrices vestibulum ut proin scelerisque et. Condimentum neque mattis sed suspendisse varius habitasse. Neque integer pulvinar quis nascetur etiam sagittis auctor proin. Mauris lacus vitae in auctor.</p>
+                            </div>
                         </details>
-                        <details class="smooth blue_art">
-                            <summary>Есть ли налоги и как их платить?</summary>
-                            <p>Здесь должен быть какой-то текст</p>
+                        <details class="smooth blue_sect">
+                            <summary>
+                                <div class="faq__layer__naming">
+                                    <img src="./images/icons/fluent_question-20-regular.svg">
+                                    <h3>Есть ли налоги и как их платить?</h3>
+                                </div>
+                                <img src="./images/icons/uil_arrow.svg">
+                            </summary>
+                            <div class="faq__layer__content">
+                                <div class="line"></div>
+                                <p>Здесь должен быть какой-то текст</p>
+                            </div>
                         </details>
-                        <details class="smooth blue_art">
-                            <summary>Могу ли я продать их позже?</summary>
-                            <p>Здесь должен быть какой-то текст</p>
+                        <details class="smooth blue_sect">
+                            <summary>
+                                <div class="faq__layer__naming">
+                                    <img src="./images/icons/fluent_question-20-regular.svg">
+                                    <h3>Могу ли я продать позже</h3>
+                                </div>
+                                <img src="./images/icons/uil_arrow.svg">
+                            </summary>
+                            <div class="faq__layer__content">
+                                <div class="line"></div>
+                                <p>Здесь должен быть какой-то текст</p>
+                            </div>
                         </details>
-                        <details class="smooth blue_art">
-                            <summary>Как оформляется сделка?</summary>
-                            <p>Здесь должен быть какой-то текст</p>
+                        <details class="smooth blue_sect">
+                            <summary>
+                                <div class="faq__layer__naming">
+                                    <img src="./images/icons/fluent_question-20-regular.svg">
+                                    <h3>Как оформляется сделка?</h3>
+                                </div>
+                                <img src="./images/icons/uil_arrow.svg">
+                            </summary>
+                            <div class="faq__layer__content">
+                                <div class="line"></div>
+                                <p>Здесь должен быть какой-то текст</p>
+                            </div>
                         </details>
                     </div>
-                    <form class="smooth">
-                        <h3>Не нашли ответ на вопрос?</h3>
-                        <div class="form_desc">Задайте его нашему специалисту!</div>
-                        <div class="questions">
-                            <div class="form_wrapp">
+                    <form class="faq__form smooth">
+                        <div class="faq__form__naming">
+                            <h3>Не нашли ответ на вопрос?</h3>
+                            <p>Задайте его нашему специалисту!</p>
+                        </div>
+                        
+                        <div class="faq__form__filling">
+                            <div class="faq__form__filling__wrapp">
                                 <label>Как к вам обращаться? *</label>
                                 <input placeholder="Имя Отчество">
                             </div>
-                            <div class="form_wrapp">
+                            <div class="faq__form__filling__wrapp">
                                 <label>Ваш номер телефона? *</label>
-                                <input placeholder="+7 (978) 123-12-13">
+                                <input class="input-phone" placeholder="+7 (978) 123-12-13">
                             </div>
-                            <div class="form_wrapp">
+                            <div class="faq__form__filling__wrapp">
                                 <label>Ваш вопрос</label>
-                                <input placeholder="Ваш вопрос...|">
-                            </div>
-                            <div class="form_wrapp">
-                                <input type="checkbox">
-                                <label>Я согласен на обработку <a class="lined">персональных данных</a></label>
+                                <textarea placeholder="Ваш вопрос...|"></textarea>
                             </div>
                         </div>
-                       
-                        <div class="form_wrapp">
-                            <input class="brown" type="submit" value="Задать вопрос">
+
+                        <div class="faq__form__agreement">
+                            <div class="faq__form__agreement__checkbox">
+                                <div class="faq__form__agreement__checkbox__border">
+                                    <input type="checkbox">
+                                </div>
+                                
+                                <label>
+                                    <p class="phone__hide">Я согласен на обработку <a class="lined">персональных данных</a></p>
+                                    <p class="phone__display">Я соглашаюсь с <a class="lined">политикой конфиденциальности</a></p>
+                                </label>
+                            </div>
+                            <button class="brown"><p>Задать вопрос</p></button>
                         </div>
                     </form>
                 </div>
-            </article>
+                
+            </div>
+        </section>
+        
+    </main>
+    <footer class="blue_sect contact">
+        <div class="content">
+            <div class="contact__naming">
+                <h2>Наши контакты</h2>
+                <div class="flex_distance">
+                    <div class="contact__naming__description">Свяжитесь с нами любым удобным способом или приезжайте в офис</div>
+                    <button class="light">Заказать обратный звонок</button>
+                </div>
+            </div>
             
-        </main>
-        <footer>
-            <h1>Наши контакты</h1>
-            <div class="container">
-                <div class="description">Свяжитесь с нами любым удобным способом или приезжайте в офис</div>
-                <button class="light">Заказать обратный звонок</button>
-            </div>
-            <ul class="info_box">
-                <li class="smooth">
-                    <div>Наш номер телефона</div>
-                    <div><b>+7 (999) 999-99-99</b></div>
-                </li>
-                <li class="smooth">
-                    <div>Наш адрес</div>
-                    <div class="column">
-                        <div>г. Москва,</div>
-                        <div>ул. Центральная 22</div>
+            <div class="contact__info">
+                <ul class="contact__info__boxes info_box">
+                    <li class="smooth">
+                        <h3>Наш номер телефона</h3>
+                        <div class="contact__info__boxes__text">
+                            <a>+7 (999) 999-99-99</a>
+                        </div>
+                        
+                    </li>
+                    <li class="smooth">
+                        <h3>Наш адрес</h3>
+                        <div class="contact__info__boxes__text">
+                            <p>г. Москва,</p>
+                            <p>ул. Центральная 22</p>
+                        </div>
+                    </li>
+                    <li class="smooth">
+                        <h3>Наши мессенджеры</h3>
+                        <div class="contact__info__boxes__mes">
+                            <a class="img_box"><img src="./images/icons/socials_1.svg"></a>
+                            <a class="img_box"><img src="./images/icons/socials_2.svg"></a>
+                            <a class="img_box"><img src="./images/icons/socials_3.svg"></a>
+                            <a class="img_box"><img src="./images/icons/socials_4.svg"></a>
+                        </div>
+                    </li>
+                    <li class="smooth">
+                        <h3>Время работы</h3>
+                        <div class="contact__info__boxes__text">
+                            <p>Пн-Пт: 9:00-21:00</p>
+                            <p>Сб-Вс: 10:00-18:00</p>
+                        </div>
+                    </li>
+                </ul>
+                <div class="flex_distance">
+                    <div class="contact__info__map">
+                        <h2>Карта сайта</h2>
+                        <ul class="contact__info__map__nav">
+                            <li><a href="#offer">О компании</a></li>
+                            <li><a href="#investition">Команда</a></li>
+                            <li><a href="#strategy">Каталог</a></li>
+                            <li><a href="#object">Комплексы</a></li>
+                            <li><a href="#faq">Онлайн-эксурсия</a></li>
+                        </ul>
                     </div>
-                </li>
-                <li class="smooth">
-                    <div>Наши мессенджеры</div>
-                    <div>Text</div>
-                </li>
-                <li class="smooth">
-                    <div>Время работы</div>
-                    <div class="column">
-                        <div>Пн-Пт: 9:00-21:00</div>
-                        <div>Сб-Вс: 10:00-18:00</div>
-                    </div>
-                </li>
-            </ul>
-            <div class="container">
-                <div>
-                    <h5>Карта сайта</h4>
-                    <div id="nav_card" class="column">
-                        <a>О компании</a>
-                        <a>Команда</a>
-                        <a>Каталог</a>
-                        <a>Комплексы</a>
-                        <a>Онлайн-экскурсия</a>
+                    <div class="contact__info__policy">
+                        <div class="contact__info__policy__buttons">
+                            <button class="transparent">
+                                <p class="phone__hide">Рассчитать стратегию под себя</p>
+                                <p class="phone__display">Хочу стратегию под себя</p>
+                            </button>
+                            <button class="transparent">
+                                <p class="phone__hide">Получить PDF c прогнозом по вашему бюджету</p>
+                                <p class="phone__display">Получить PDF c прогнозом дохода</p>
+                            </button>
+                        </div>
+                        
+                        <a class="lined">Политика конфиденциальности</a>
                     </div>
                 </div>
-                <div id="policy" class="column">
-                    <button class="transparant">Рассчитать стратегию под себя</button>
-                    <button class="transparant">Получить PDF c прогнозом по вашему бюджету</button>
-                    <a class="lined">Политика конфиденциальности</a>
-                </div>
-            </div>
-            <div id="end" class="container">
-                <div>Все права защищены</div>
-                <div>Разработано:</div>
-            </div>
 
-        </footer>
+                <div class="line"></div>
+
+                <div class="contact__info__end">
+                    <div><p>Все права защищены</p></div>
+                    <div><p>Разработано:</p></div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="popup-background">
+        <div class="popup1 popup smooth">
+            <div class="popup__header">
+                <div class="logo">
+                    <img src="./images/icons/logo.svg">
+                    <div class="logo__name">
+                        <p>Ключ к лучшей недвижимости Крыма!</p>
+                    </div>
+                </div>
+                <button class="popup__exit">
+                    <img src="./images/icons/bitcoin-icons_cross-filled.svg">
+                </button>
+            </div>
+            <div class="popup__content smooth">
+                
+                <div class="popup__images smooth">
+                    <div class="popup__img-main img_box ">
+                        <img src="./images/pages/strategy/strategy.webp">
+                    </div>
+                    <div class="popup__img-list phone__hide">
+                        <img src="./images/pages/strategy/strategy.webp">
+                        <img src="./images/pages/investition/investition_block4.webp">
+                        <img src="./images/pages/investition/investition_block5.webp">
+                        <img src="./images/pages/investition/investition_block6.webp">
+                    </div>
+                </div>
+                <div class="popup__info">
+                    <div class="popup__naming"><p>Однокомнатная квартира №62, площадью 35,28 кв.м., 2 оч., 2 секция (2 этаж)</p></div>
+                    <div class="line"></div>
+                    <div class="popup__short">
+                        <p>7 минут на автомобиле до центральной набережной города, 15 минут до Золотого пляжа, 60 минут до самого мелководного в мире моря — Азовского!</p>
+                    </div>
+                    <div class="line"></div>
+                    <div class="popup__desc">
+                        <p class="popup__desc__head">Описание объекта:</p>
+                        <p class="popup__desc__content">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla</p>
+                    </div>
+                    <div class="popup__income">
+                        <div class="popup__price">
+                            <p>Стоимость:</p>
+                            <p>123 456 789 ₽</p>
+                        </div>
+                        <button class="light"><p>Оставить заявку</p></button>
+                    </div>
+                </div>
+            </div>      
+        </div>
+    </div>
     
+
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://rawgit.com/RobinHerbots/jquery.inputmask/3.x/dist/jquery.inputmask.bundle.js"></script>

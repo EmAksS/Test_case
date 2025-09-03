@@ -1,119 +1,678 @@
-@media (max-width: 768px) {
+@media (max-width: 640px) {
 
-
-    body.lock{
-        overflow: hidden;
+    body{
+        
+        &.lock{
+            overflow: hidden;
+        }
     }
 
     .phone{
-        display: flex;
+
+        &__hide{
+            display: none;
+        }
+
+        &__display{
+            display: block;
+        }
     }
 
-    h1{
-        font-size: 2.5em !important;
+    .logo{
+
+        @include gap(12);
+
+        &__name{
+            @include gap(12);
+            @include paddingLeft(12);
+
+            > p{
+                @include fontSize(13.5);
+            }
+        }
     }
 
-    #m_chapter{
-        background-size: 100% 720px;
-        background-repeat: no-repeat;
+    .header{
+
+        .content{
+            @include padding(32, 16, 16, 16);
+            gap:0;
+        }
+
+
+
+
+        &__hat{
+
+            z-index: 15;
+
+            &.flex_distance{
+                flex-direction: row;
+                align-items: flex-start;
+            }
+
+            
+        }
+
+        &__navigation{
+            position: fixed;
+            flex-direction: column;
+            @include borderRadiusFull(0, 0, 24, 24);
+            will-change: transform;
+            transform: scaleY(0);
+            background: $blue;
+            top: 0;
+            left: 0;
+            transform-origin: 50% 10%;
+            transition: transform .35s ease-in-out;
+
+
+            > *{
+                opacity: 0;
+            }
+
+
+            &__end{
+                @include flexColumn();
+                @include gap(24);
+
+                &__mes{
+                    @include flexSpace();
+
+                    > a{
+                        @include height(48);
+                        @include width(48);
+                    }
+                }
+            }
+        }
+
+
+        // Стили при открытии меня на телефоне
+        &-open{
+            width: 100%;
+            position: fixed;
+
+            .header__hat{
+                z-index: 15;
+            }
+
+            .header__navigation{
+                height: 100%;
+                width: 100%;
+                transform: scaleY(1);
+                background: $blue;
+                @include padding(104, 16, 32, 16);
+                
+
+                > *{
+                    opacity: 1;
+                }
+
+                nav{
+                    width: 100%;
+
+
+                    ul{
+                        gap: 0;
+
+                        > li{
+                            @include flexbox();
+                            align-items: center;
+                            height: 100%;
+                            width: 100%;
+                            @include padding(16, 0, 16, 0);
+                            border-bottom: adaptive(1) solid #f5e5d54b;
+
+
+                            &:first-of-type{
+                                border-top: adaptive(1) solid #f5e5d54b;
+                            }
+                        }
+
+                        a{
+                            width: 100%;
+                            text-align: center;
+                        }
+                    }
+                }
+
+            }
+        }
+    }
+
+
+
+    button{
+        @include fontSize(16);
+        @include padding(16, 24, 16, 24);
+        font-weight: 500;
         
     }
-    #m_chapter::before{
-        height: 720px;
+
+    main, footer{
+        button{
+            height: auto;
+        }
     }
 
-    #m_chapter h1{
-        width: 90%;
+    .content{
+        @include padding(32, 16, 32, 16);
+        @include gap(24);
+
+        > * {
+            width: 100%;
+        }
+
+        h2{
+            @include fontSize(24);
+            @include lineHeight(29);
+        }
     }
 
-    .more{
-        width: 100%;
-    }
-
-    .button_container{
-        margin-top: 8px;
-        margin-bottom: 8px;
-    }
-
-    .button_container > *{
-        width: 100%;
-    }
-
-    .w_blocks > li{
-        border-radius: 15px;
-        box-shadow: 1px 1px 1px 1px rgba(0, 0, 0, 0.5);
-    }
-
-    header > *, article > *, footer > * {
-        margin: 0px 24px;
-    }
-
-    .container,
-    ul:not(.card_info), .button_container{
+    .flex_distance{
         flex-direction: column;
-        align-items: center;
+        align-content: normal;
+        @include gap(24);
     }
 
-    .info_box > li{
-        min-height: 180px;
+    .investition, 
+    .object{
+
+        .content{
+            @include paddingBottom(64);
+        }
     }
 
-    .icard > p{
-        font-size: 0.95em;
+
+    .offer{
+
+        font-weight: 500;
+        padding-bottom: 0;
+
+        .content{
+            @include paddingTop(64);
+            @include paddingBottom(32);
+        }
+        
+
+        h1{
+            @include fontSize(32);
+            @include lineHeight(38);
+            letter-spacing: 0;
+        }
+
+        .background, .overlay{
+            @include height(660);
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        &__info{
+
+            @include gap(48);
+            padding-bottom: 0;
+
+            &__description{
+                width: 100%;
+                @include fontSize(20);
+                @include lineHeight(24);
+            }
+        }
+
+        &__buttons{
+            flex-direction: column;
+            @include gap(16);
+            @include paddingBottom(32);
+        }
+
+        &__blocks{
+            @include gap(8);
+
+            > li{
+                @include padding(16, 25, 16, 25);
+                @include borderRadius(24);
+                @include gap(10);
+
+                box-shadow: 0px 0px 20px 0px #121E2A1F;
+
+                img{
+                    @include height(40);
+                    @include width(40);
+                }
+
+                p{
+                    width: 67%;
+                    @include fontSize(16);
+                    @include lineHeight(19);
+                    flex-shrink: 1;
+                }
+            }
+        }
+
+    }
+    
+    .investition{
+
+        &__grid{
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            @include gap(10);
+
+
+            #investition__grid__block1 {
+                grid-column: span 2 / span 2;
+                aspect-ratio: 2 / 1;
+
+                @include width(358);
+            }
+
+            #investition__grid__block2 {
+                grid-row-start: 2;
+            }
+
+            #investition__grid__block3 {
+                grid-row-start: 2;
+            }
+
+            #investition__grid__block4 {
+                grid-row: span 2 / span 2;
+                grid-row-start: 3;
+                grid-column-start: 1;
+
+                @include height(358);
+            }
+
+            #investition__grid__block5 {
+                grid-column-start: 2;
+                grid-row-start: 3;
+            }
+
+            #investition__grid__block6 {
+                grid-column-start: 2;
+                grid-row-start: 4;
+            }
+
+            &__block{
+                @include height(171);
+                
+                aspect-ratio: auto;
+
+                > h3{
+                    @include padding(36, 12, 12, 12);
+                    @include fontSize(16);
+                    @include lineHeight(19);
+                }
+            }
+
+        }
+
+        button{
+            width: 100%;
+        }
+
+
     }
 
-    .container > *,
-    ul:not(.card_info) > *,
-    .cards > li{
-        width: 100% !important;
+    .strategy{
+
+        &__info{
+            width: 100%;
+
+            ol{
+                width: 100%;
+                @include gap(16);
+                @include fontSize(18);
+                @include lineHeight(23);
+            }
+        }
+
+        &__img{
+            @include width(358);
+            @include height(236);
+        }
+        
     }
 
-    .description{
-        width: 80%;
+    .object{
+            .more{
+                width: 100%;
+            }
+
+            &__choose{
+                font-weight: 500;
+                z-index: 2;
+
+                &__arrow{
+                    background: $goldGrad;
+                    @include flexbox();
+                    @include width(56);
+                    @include height(56);
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 100%;
+
+                    img{
+                        @include height(28);
+                        @include width(28);
+                    }
+                }
+                
+                &__header{
+                    @include flexSpace();
+                    @include paddingLeft(24);
+                    @include height(56);
+                    @include borderRadius(100);
+
+                    @include fontSize(16);
+
+                    background: $blueGrad2;
+                    color: $elphBone;
+                    z-index: 3;
+                }
+
+                &__body{
+                    position: absolute;
+                    gap: 0;
+                    @include paddingTop(32);
+                    @include paddingBottom(16);
+                    @include top(24);
+                    @include borderRadiusFull(0,0, 24, 24);
+                    background: $goldGrad;
+                    border: adaptive(1) solid $blue;
+                    z-index: -1;
+                    width: 100%;
+
+                    transform-origin: 50% 0;
+                    transform: scaleY(1);
+                    transition: .3s;
+
+                    flex-direction: column;
+
+                    &.hide{
+                        transform: scaleY(0);
+                    }
+
+                    input, input:checked{
+                        + label, + label:hover{
+                            @include fontSize(16);
+                            @include paddingLeft(24);
+
+                            background: transparent;
+                            color: $blue;
+                            border: 0;
+                            border-radius: 0;
+                            width: 100%;
+
+                            border-top: adaptive(1) solid #f5e5d54b;;
+                        }
+                    }
+                }
+            }
     }
 
-    #hat{
-        border-bottom: none;
-    }
-
-    aside, nav, .hide{
-        display: none;
-    }
-
-    ol{
-        font-size: 1.5em;
-    }
-
-    #policy > a{
-        align-self: center;
-    }
-
-    #end{
-        text-align: center;
-    }
-
-    nav{
+    .cards{
         flex-direction: column;
-        align-items: center;
-        flex-grow: 1;
-        opacity: 0;
-        transition: opacity 0.45s ease-out;
+        @include gap(16);
+    }
+
+    .card{
+        width: 100%;
+        @include gap(8);
+
+        &__images{
+            @include height(239);
+        }
+
+        &__info{
+            @include padding(0, 16, 0, 16);
+            width: 100%;
+
+            &__income{
+                &__price{
+                    p{
+                        @include fontSize(24);
+                        @include lineHeight(29);
+                    }
+
+                    span{
+                        @include fontSize(14);
+                    }
+                }
+            }
+
+            &__description{
+                &__text{
+                    h3{
+                        @include fontSize(20);
+                        @include lineHeight(24);
+                    }
+
+                    p{
+                        @include fontSize(18);
+                        @include lineHeight(23);
+                    }
+                }
+            }
+        }
+    }
+
+    .faq{
+
+        .content{
+            @include paddingTop(64);
+            @include paddingBottom(64);
+        }
+
+        &__layer{
+            width: 100%;
+
+            > details{
+                summary{
+                    @include padding(16, 16, 16, 16);
+
+                    > img{
+                        @include height(24);
+                        @include width(24);
+                    }
+
+                }
+
+            }
+            
+            &__naming{
+
+                @include gap(4);
+
+                h3{
+                    @include fontSize(20);
+                    @include lineHeight(24);
+                }
+
+                img{
+                    @include height(24);
+                    @include width(24);
+                }
+            }
+
+            &__content{
+                @include padding(8, 16, 16, 16);
+
+                p{
+                    @include fontSize(14);
+                    @include lineHeight(17);
+                }
+            }
+        }
+
+        &__form{
+            @include padding(16, 16, 16, 16);
+            width: 100%;
+
+            &__naming{
+                h3{
+                    @include fontSize(20);
+                    @include lineHeight(24);
+                }
+
+                p{
+                    @include fontSize(14);
+                    @include lineHeight(17);
+                }
+            }
+
+            &__filling{
+
+                &__wrapp{
+
+                    label{
+                        @include fontSize(14);
+                        @include lineHeight(17);
+                    }
+
+                    input, textarea{
+                        @include padding(12, 12, 12, 12);
+                        @include fontSize(16);
+                        @include lineHeight(19);
+                        font-weight: 500;
+                    }
+
+                    textarea{
+                        @include height(119);
+                    }
+                }
+            }
+
+            &__agreement{
+                &__checkbox{
+                    &__border{
+                        @include width(32);
+                        @include height(32);
+                        @include borderRadius(8);
+                    }
+
+                    input{
+                        @include borderRadius(8);
+
+                        &::after{
+                            @include top(10);
+                            @include left(8);
+
+                            @include width(16);
+                            @include height(8)
+                        }
+                    }
+
+                    label{
+                        @include fontSize(14);
+                        @include lineHeight(17);
+                    }
+                }
+            }
+        }
+    }
+
+    .contact{
+        @include fontSize(14);
+        @include lineHeight(17);
+
+        .content{
+            @include gap(40);
+        }
+
+        &__naming{
+            @include gap(8);
+
+            &__description{
+                width: 80%;
+            }
+
+            .flex_distance{
+                align-items: normal;
+            }
+
+
+        }
+
+        &__info{
+            @include gap(40);
+
+            &__boxes{
+
+                flex-direction: column;
+                @include gap(16);
+
+                > li{
+                    width: 100%;
+
+                    @include MinHeight(152);
+
+                    h3{
+                        @include fontSize(14);
+                    }
+                }
+
+                &__text{
+                    @include fontSize(24);
+                    @include gap(16);
+                }
+
+                &__mes{
+
+                    > a{
+                        @include width(48);
+                        @include height(48);
+                    }
+                }
+
+            }
+
+            &__map{
+
+                width: 100%;
+
+                &__nav{
+
+                    @include height(105);
+                    @include fontSize(16);
+                    font-weight: 500;
+
+                }
+            }
+
+            &__policy{
+
+                @include gap(16);
+
+                a{
+                    @include fontSize(18);
+                    width: auto;
+                }
+
+                &__buttons{
+
+                    width: 100%;
+
+                }
+
+            }
+
+            .line{
+                margin-top: adaptive(-16);
+                margin-bottom: adaptive(-24);
+            }
+
+            &__end{
+                @include flexColumn();
+                @include gap(16);
+            }
+        }
+
+        
     }
 
     nav.phone{
         opacity: 1;
-    }
-
-
-    nav > ul{
-        flex-grow: 0;
-        gap: 16px;
-    }
-
-    header{
-        min-height: 72px;
-        height: 1%;
-        transition: height 0.45s ease-out;
     }
 
 
@@ -125,40 +684,143 @@
         height: 100%;
     }
 
+    //   Стили для кнопки-гамбургера
+
     #menu_ham{
+        @include height(48);
+        @include width(48);
+
+        @include padding(8, 8, 8, 8);
+
         display: flex;
         align-items: center;
-        background: rgb(245,229,213);
+        background: $elphBone;
+    }
+
+    .hamb_line {
+        @include height(3);
+        @include width(24);
+        @include borderRadius(24);
+
+        background: $blue;
+        display: block;
+        position: relative;
+        margin: 0 auto;
+
+        &:before,
+        &:after{
+            height: 100%;
+            width: 100%;
+            @include borderRadius(24);
+
+            content:'';
+            display: block;
+            position: absolute;
+            background: $blue;
+
+        }
+
+        &::after{
+            @include top(9);
+        }
+
+        &::before{
+            @include bottom(9);
+        }
+
+    }
+
+    .popup{
+        width: 100%;
+        height: 100%;
+        @include padding(16, 16, 16, 16);
+        @include gap(16);
+        justify-content: flex-start;
+
+        &__exit{
+            @include width(48);
+            @include height(48);
+
+            img{
+                @include height(30);
+                @include width(30);
+            }
+        }
+
+        &__content{
+            flex-direction: column;
+            @include gap(8);
+            height: inherit;
+        }
+
+        &__images{
+            @include height(311);
+            width: 100%;
+        }
+
+        &__img{
+            &-main{
+                @include height(311);
+                width: 100%;
+
+                 > img{
+                    @include borderRadius(24);
+                }
+            }
+
+           
+        }
+
+        &__info{
+            width: 100%;
+            @include gap(8);
+            align-content: space-between;
+        }
+
+        &__naming{
+            @include fontSize(20);
+        }
+
+        &__short{
+            @include fontSize(12);
+            line-height: 120%;
+        }
+
+        &__desc{
+            @include height(100);
+            @include fontSize(16);
+
+            &__head{
+                @include fontSize(20);
+            }
+
+            &__content{
+                flex-shrink: 1;
+                font-weight: 500;
+            }
+        }
+
+        &__income{
+            flex-direction: column;
+            align-items: flex-start;
+            @include gap(16);
+            @include paddingTop(8);
+
+            button{
+                width: 100%;
+                @include height(48);
+            }
+        }
+
+        &__price{
+            @include gap(4);
+            @include fontSize(18);
+
+            p:last-child{
+                @include fontSize(20);
+            }
+        }
     }
 
 }
 
-
-
-.hamb_line {
-    border-radius: 16px;
-    background: rgb(18,30,42);
-    display: block;
-    height: 3px;
-    position: relative;
-    width: 21px;
-    margin: 0 auto;
- 
-} /* Style span tag */
- 
-.hamb_line::before,
-.hamb_line::after{
-    border-radius: 24px;
-    background: rgb(18,30,42);
-    content: '';
-    display: block;
-    height: 100%;
-    position: absolute;
-    width: 100%;
-}
-.hamb_line::before{
-    top: 8px;
-}
-.hamb_line::after{
-    top: -8px;
-}

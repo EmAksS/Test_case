@@ -1,0 +1,34 @@
+@import '_mixins';
+
+@mixin flexColumn() {
+    @include flexbox();
+    flex-direction: column;
+}
+
+@mixin flexSpace(){
+    @include flexbox();
+    justify-content: space-between;
+    align-items: center;
+}
+
+@mixin flexColumnSpace(){
+    @include flexColumn();
+    @include flexSpace();
+}
+
+@mixin flow(){
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+@mixin gradientBorder($val){
+    border: adaptive(1) solid transparent;
+
+    background: linear-gradient(#ffffff, #ffffff 0) padding-box,
+    $val border-box;
+}

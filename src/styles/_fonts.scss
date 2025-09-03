@@ -7,3 +7,33 @@
 //     font-family: Century-Gothic-Bold;
 //     src: url("../fonts/centurygothic_bold.ttf");
 // }
+
+
+// Подключение шрифтов
+@font-face{
+    font-family: Rubik;
+    src: url('../fonts/Rubik-VariableFont_wght.ttf');
+}
+
+@font-face {
+    font-family: "Poiret One";
+    src: url('../fonts/PoiretOne-Regular.ttf');
+}
+
+@font-face {
+    font-family: Montserrat;
+    src: url('../fonts/Montserrat-VariableFont_wght.ttf');
+}
+
+// Непосредственное использование
+*{
+    font-family: "Rubik", sans-serif;
+}
+
+h1, h2, aside > p{
+    font-family: "Poiret One", sans-serif;
+}
+
+.montserat{
+    font-family: 'Montserrat', sans-serif;
+}

@@ -1,582 +1,947 @@
+@import '_mixins';
+@import '_mixin';
+@import '_vars';
+@import '_fonts';
+
 /*Общее свойство браузера*/
-* {
-    margin: 0;
-    padding: 0;
-    outline: none;
-    border: none;
-    box-sizing: border-box;
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    font-size: 1.05em;
+
+main, footer{
+    button{
+        @include height(64);
+    } 
 }
+
+// Вспомогательные элементы
+
+
+.phone{
+    &__display{
+        display: none;
+    }
+}
+
+.img_box{  // Контейнер для изображений
+    position: relative;
+    > img{
+        @include flow();
+        object-fit: cover;
+    }
+}
+
+.line{  // Независимая линия толщиной в 1 пиксель
+    width: 100%;
+    @include height(1);
+    background: $elphBone;
+}
+
+.content{  // Блок со всем содержимым
+    @include flexColumn();
+    @include padding(64, 200, 64, 200);
+    @include gap(48);
+    position: relative;
+
+    h2{
+        @include fontSize(48);
+        @include lineHeight(57);
+        color: $blue;
+
+        text-transform: uppercase;
+    }
+}
+
+
+.blue_sect{ // Синия секция
+    background: $blueGrad;
+    color: $elphBone;
+
+    h2 {
+        color: $elphBone;
+    }
+}
+
+.flex_distance{
+    @include flexSpace();
+}
+
+.overlay{
+    @include flow();
+}
+
+.smooth{
+    @include borderRadius(24);
+}
+
+
+// Стили для кнопок
 
 button{
-    font-size: 1.1rem;
+    @include borderRadius(100);
+    @include padding(12,48,12,48);
+    @include fontSize(20);
     cursor: pointer;
-}
 
-p{
-    font-weight: 400;
-}
-
-ul{
-    list-style-type: none;
-    margin: 0;
-    padding: 0;
-}
-
-ol{
-    font-weight: bold;
-    width: 32%;
-    font-size: 1.2em;
-}
-
-ol > button{
-    width: 100%;
-}
-
-ol > li{
-    margin: 24px 0 24px 2ch;
-}
-
-
-
-ol > li > p{
-    margin-left: -2ch;
-    line-height: 1.2em;
-}
-
-summary{
-    list-style: none;
-}
-
-details > summary::-webkit-details-marker {
-  display: none;
-}
-
-/*  Стили для классов-блоков с содержимым   */
-.white{
-    color: white;
-}
-
-.blue_art{
-    background: linear-gradient(205deg,rgba(0, 18, 32, 1) 0%, rgba(14, 35, 45, 1) 100%);
-    color:rgb(245,229,213);
+    transition: .25s ease-out;
+    &:hover{
+        background: $hover;
+        color: $elphBone;
+    }
 }
 
 .light{
-    background: linear-gradient(155deg,rgba(231, 215, 198, 1) 0%, rgba(127, 107, 83, 1) 100%);
-    color: rgb(18,30,42);
+    background: $goldGrad;
+    color: $blue;
+}
+
+.transparent{
+    background: linear-gradient(135deg, rgba(245, 229, 213, 0.16) 0%, rgba(110, 90, 65, 0.16) 100%);
+    backdrop-filter: blur(16px);
+    color: $elphBone;
+    border: adaptive(1) solid $elphBone;
 }
 
 .brown{
-    color:rgb(245,229,213);
-    background: rgb(110,90,65);
+    background: #6E5A41B2;
+    color: $elphBone;
+    backdrop-filter: blur(16px);
 }
 
+// Стили для первой страницы
+
+.offer{
+    @include paddingBottom(64);
+
+    .background{
+        @include height(776);
+        @include borderRadiusFull(0, 0, 32, 32);
+    }
+
+    .overlay{
+        @include height(776);
+        @include borderRadiusFull(0, 0, 32, 32);
+        
+        background: #000;
+        opacity: 0.7;
+    }
+
+    .content{
+        padding-bottom: 0;
+    }
+
+    h1{
+        @include fontSize(64);
+        @include lineHeight(76);
+        letter-spacing: 5%;
+        text-transform: uppercase;
+    }
+
+    &__ribbon{
+        position: absolute;
+        @include right(200);
+        top: 0;
+        opacity: 80%;
+
+        &__text{
+            @include width(333);
+            @include padding(32, 32, 32, 32);
+            @include fontSize(24);
+            @include lineHeight(31);
+
+            text-align: center;
+            background: $elphBone;
+        }
+
+        &__down{
+            clip-path: polygon(0.00% 0.00%,100.00% 0.00%,100.00% 100%,50.21% 66.49%,0.00% 100%);
+            @include height(40);
+            background: $elphBone;
+        }
+    }
+
+    &__info{
+        @include flexColumn();
+        @include gap(64);
+        @include paddingBottom(64);
+        @include width(1131);
+
+        &__naming{
+            color: $elphBone;
+            @include flexColumn();
+            @include gap(16);
+        }
+
+        &__description{
+            @include fontSize(28);
+            @include lineHeight(34);
+            @include width(748);
+            font-weight: 500;
+        }
+    }
+    
+    &__buttons{
+        @include flexbox();
+        @include gap(24);
+    }
+
+    &__blocks{
+        @include gap(32);
+
+        > li{
+            @include flexbox();
+            @include width(356);
+            @include padding(24, 24, 16, 24);
+            @include gap(8);
+            @include borderRadiusFull(16, 16, 0, 0);
+
+            background: white;
+            flex-direction: column;
+            align-items: center;
+
+            img{
+                @include height(64);
+                @include width(64);
+            }
+
+            p{
+                @include fontSize(20);
+                text-align: center;
+
+            }
+        }
+    }
+}
+
+// Стили для второй страницы
+.investition{
+    &__grid{
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        @include gap(32);
+        align-items: stretch;
+
+        #investition__grid__block1 {
+            grid-column: span 2 / span 2;
+            aspect-ratio: 2 / 1;
+        }
+
+        #investition__grid__block2 {
+            grid-column-start: 1;
+            grid-row-start: 2;
+        }
+
+        #investition__grid__block3 {
+            grid-column-start: 2;
+            grid-row-start: 2;
+        }
+
+        #investition__grid__block4 {
+            grid-row: span 2 / span 2;
+            grid-column-start: 3;
+            grid-row-start: 1;
+        }
+
+        #investition__grid__block5 {
+            grid-column-start: 4;
+            grid-row-start: 1;
+        }
+
+        #investition__grid__block6 {
+            grid-column-start: 4;
+            grid-row-start: 2;
+        }
+
+        &__block{
+            aspect-ratio: 1 / 1;
+
+            > h3{
+                @include padding(48, 16, 16, 16);
+                width: 100%;
+                position: absolute;
+                bottom: 0;
+
+                @include fontSize(28);
+                @include lineHeight(34);
+                color: $elphBone;
+                font-weight: 500;
+                background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(10, 16 ,23, 0.5) 20%, $blue 100%);
+                border-top-left-radius: 0;
+                border-top-right-radius: 0;
+            }
+        }
+    }
+
+    button{
+        align-self: center;
+        @include width(486);
+    }
+}
+
+// Стили для третьей страницы
+.strategy{
+    &__info{
+        @include flexColumn();
+        @include width(485);
+        @include gap(48);
+
+        ol{
+            @include flexColumn();
+            @include gap(30);
+            @include lineHeight(31);
+            @include fontSize(24);
+
+            h3{
+                font-weight: 500;
+                text-transform: uppercase;
+            }
+
+            p{
+                color:#AFAFAF;
+            }
+        }
+    }
+
+    &__img{
+        @include width(873);
+        @include height(574);
+    }
+}
+
+// Стили для четвертой страницы
+.object{
+
+    &__choose{
+        position: relative;
+        &__body{
+            @include flexbox();
+            justify-content: flex-start;
+            @include gap(8);
+            flex-wrap: wrap;
+
+            input {
+                display: none;
+
+                &:checked{
+
+                    + label{
+                        background: $blueGrad2;
+                        color: $elphBone;
+                    }
+                }
+
+                + label{
+                    @include padding(12, 18, 12, 18);
+                    @include borderRadius(16);
+
+                    border: adaptive(1) solid $blue;
+                    color: $blue;
+                    @include fontSize(24);
+
+                    transition: color .3s ease-out;
+
+                    &:hover{
+                        background: $blueGrad2;
+                        color: $elphBone;
+                    }
+                }
+            }
+        }
+        
+    }
+
+    &__select{
+        @include flexbox();
+        @include height(56);
+        @include borderRadius(100);
+        @include paddingLeft(24);
+
+        align-items: center;
+        background: $blueGrad2;
+        color: $elphBone;
+
+        > option{
+            background: $blueGrad2;
+            color: $elphBone;
+        }
+    }
+
+    .more{
+        @include width(484);
+        align-self: center;
+    }
+}
+
+.cards{
+    @include flexSpace(); 
+    align-items: stretch;
+    flex-wrap: wrap;
+    row-gap: adaptive(32);
+}
+
+
+// Стили для карточки
+.card{
+    height: 100%;
+
+    @include flexColumnSpace();
+
+    @include width(485);
+    @include paddingBottom(16);
+    @include gap(16);
+
+    @include gradientBorder(linear-gradient(100.52deg, rgba(12, 35, 45, 0.16) 34.34%, rgba(0, 18, 32, 0.16) 65.66%));
+
+
+    &__images{
+        width: 100%;
+        @include height(328);
+    }
+
+    &__info {
+        @include flexColumnSpace();
+        @include width(453);
+        @include gap(16);
+        flex-grow: 1;
+
+        &__description,
+        &__income{
+            width: 100%;
+            @include flexColumn();
+            @include gap(16);
+        }
+
+        &__income{
+            &__price{
+                @include flexSpace();
+                p{
+                    @include fontSize(40);
+                    @include lineHeight(48);
+                    font-weight: 500;
+                }
+
+                span{
+                    @include padding(4, 12, 4 , 12);
+                    @include borderRadius(100);
+                    @include fontSize(14);
+                    background: $elphBone;
+                }
+            }
+        }
+
+        &__description{
+            > div:first-of-type{
+                @include flexColumn();
+                @include gap(16);
+            }
+
+            &__text{
+                @include flexColumn();
+                @include gap(8);
+
+                h3{
+                    @include fontSize(24);
+                    @include lineHeight(31);
+                    font-weight: 500;
+                }
+
+                p{
+                    @include fontSize(20);
+                    @include lineHeight(26);
+                }
+            }
+
+            &__params{
+                @include flexbox();
+                @include gap(4);
+                justify-content: flex-start;
+                flex-wrap: wrap;
+
+                > li{
+                    @include padding(4, 12, 4, 12);
+                    @include borderRadius(100);
+                    @include fontSize(14);
+
+                    @include gradientBorder($blueGrad);
+                }
+            }
+        }
+    }
+}
+
+// Стили для пятой страницы
+.faq{
+
+    .flex_distance{
+        align-items: flex-start;
+    }
+
+    &__layer{
+        @include width(1003);
+
+        @include flexColumn();
+        @include gap(8);
+
+        > details{
+            
+
+            summary{
+                @include flexSpace();
+                @include padding(24, 24, 24, 24);
+
+                > img{
+                    @include width(32);
+                    @include height(32);
+                }
+            }
+            
+            transition: .25s;
+            background: $blueGrad;
+        }
+
+        &__naming{
+            @include flexbox();
+            align-items: center;
+            @include gap(16);
+
+            h3{
+                font-weight: 500;
+                @include fontSize(28);
+                @include lineHeight(34);
+                color: white;
+            }
+
+            img{
+                @include width(48);
+                @include height(48);
+            }
+        }
+
+        &__content{
+            @include flexColumn();
+            @include gap(16);
+            @include padding(0, 24, 24, 24);
+
+            .line{
+                background: $goldGrad;
+                opacity: 20%;
+            }
+
+            p{
+                @include fontSize(24);
+                @include lineHeight(31);
+            }
+        }
+    }
+
+    &__form{
+        @include flexColumn();
+        @include padding(21, 24, 21, 24);
+        @include width(485);
+        @include gap(24);
+
+        background: $elphBone;
+
+        &__naming{
+            @include flexColumn();
+            align-items: center;
+            @include gap(8);
+
+            h3{
+                @include fontSize(28);
+                @include lineHeight(34);
+                font-weight: 500;
+                text-align: center
+            }
+
+            p{
+                text-align: center;
+                @include fontSize(18);
+            }
+        }
+
+        &__filling{
+            @include flexColumn();
+            @include gap(8);
+            width: 100%;
+
+
+            &__wrapp{
+                @include flexColumn();
+                @include gap(4);
+
+                label{
+                    @include fontSize(18);
+                }
+
+                input,textarea{
+                    width: 100%;
+                    background: white;
+                    @include padding(16, 24, 16, 24);
+                    @include fontSize(20);
+                }
+
+                input{
+                    @include borderRadius(100);
+                }
+                   
+                textarea{
+                    @include borderRadius(32);
+                    @include height(152);
+                    resize: none;
+                }
+            }
+            
+        }
+
+        &__agreement{
+            @include flexColumn();
+            @include gap(16);
+
+            &__checkbox{
+                @include flexbox();
+                @include gap(8);
+                align-items: center;
+
+                &__border{
+                    position: relative;
+                    @include width(48);
+                    @include height(48);
+                    @include borderRadius(16);
+                    border: adaptive(1) solid $blue;
+
+                    z-index: 2;
+                    flex-shrink: 0;
+                }
+
+                input{
+                    width: 100%;
+                    height: 100%;
+
+                    @include borderRadius(16);
+                    appearance: none;
+                    -webkit-appearance: none;
+                    
+                    background: $goldGrad;
+                    opacity: 0;
+                    transition: .2s;
+
+
+                    /*
+                    &::after{
+                        display: block;
+                        content: "\2714";
+                        @include fontSize(46);
+                        overflow: hidden;
+                        position: absolute;
+                        @include bottom(8);
+                        @include left(4);
+                        height: 100%;
+                        transform: scale(0);
+                        transition: .25s;
+                    }
+                    */
+                    
+                    &::after{
+                        content: '';
+                        position: absolute;
+
+                        @include top(15);
+                        @include left(12);
+                        @include width(24);
+                        @include height(12);
+
+                        border-bottom: adaptive(3) solid $blue;
+                        border-left: adaptive(3) solid $blue;
+                        transform: scale(0) rotate(-45deg);
+                        transition: .25s ease-in-out;
+                    }
+
+                    &:checked{
+                        opacity: 1;
+                        &::after{
+                            transform: scale(1) rotate(-45deg);
+                        }
+                    }
+
+
+                }
+
+                label{
+                    @include fontSize(20);
+                    height: auto;
+                }
+            }
+        }
+    }
+}
+
+// Стили для финальной страницы
+.contact{
+
+    background: $blueGrad2;
+    @include fontSize(24);
+    @include lineHeight(31);
+
+    &__naming{
+        @include flexColumn();
+        @include gap(24);
+
+        &__description{
+            @include width(408);
+        }
+    }
+
+    &__info{
+        @include flexColumn();
+        @include gap(32);
+
+        .flex_distance{
+            align-items: stretch;
+        }
+
+        &__boxes{
+            @include flexSpace();
+            align-items: stretch;
+
+            > li{
+                @include flexColumnSpace();
+                @include width(356);
+                @include gap(20);
+                @include padding(24, 24, 24, 24);
+
+                align-items: flex-start;
+                background: #F5E5D54D;
+                color: white;
+
+                h3{
+                    @include fontSize(18);
+                }
+
+            }
+
+            &__text{
+                @include flexColumn();
+                @include gap(10);
+                @include fontSize(32);
+            }
+
+            &__mes{
+                @include flexSpace();
+                width: 100%;
+
+                > a{
+                    @include width(64);
+                    @include height(64);
+                }
+            }
+        }
+
+        &__map{
+            @include flexColumn();
+            @include gap(24);
+            @include width(744);
+
+
+            h2{
+                @include fontSize(32);
+            }
+
+            &__nav{
+                @include flexColumn();
+                @include gap(24);
+                @include height(141);
+                align-items: flex-start;
+                flex-wrap: wrap;
+
+                a:hover{
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        &__policy{
+            @include flexColumnSpace();
+
+            &__buttons{
+                @include flexColumn();
+                @include gap(16);
+            }
+
+            a{
+                width: 100%;
+                text-align: right;
+            }
+        }
+
+        .line{
+            opacity: 20%;
+        }
+
+        &__end{
+            @include flexSpace();
+        }
+    }
+}
+
+
+
+.popup{
+
+    @include flexColumnSpace();
+    @include width(1520);
+    @include height(729);
+    @include padding(48, 48, 48 ,48);
+
+    background: $blueGrad;
+    color: white; 
+
+    > *{
+        width: 100%;
+    }
+    
+    &-background{
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.75);
+        z-index: 75;
+
+        @include flexbox();
+        justify-content: center;
+        align-items: center;
+    }
+
+    &__content{
+        @include flexbox();
+    }
+
+    &__header{
+        @include flexSpace();
+    }
+
+    &__exit{
+        @include flexbox();
+        @include padding(12, 12, 12, 12);
+        background: $goldGrad;
+        align-content: center;
+        justify-content: center;
+
+        img{
+            @include width(40);
+            @include height(40);
+        }
+    }
+
+    &__images{
+        @include flexbox();
+        @include height(545);
+        @include width(900);
+        @include gap(16);
+
+        > *{
+            height: 100%;
+        }
+    }
+
+    &__img{
+        
+        &-main{
+            @include width(571);
+
+            > img{
+                @include borderRadiusFull(24, 0, 0, 24);
+            }
+        }
+
+        &-list{
+            @include flexColumn();
+            @include width(226);
+            @include gap(16);
+            overflow-y: scroll;
+
+            > *{
+                flex-shrink: 0;
+                @include height(171);
+                width: 100%;
+                object-fit: cover;
+            }
+        }
+    }
+
+    &__info{
+        @include flexColumnSpace();
+        @include width(547);
+        height: 100%;
+
+        > *{
+            width: 100%;
+        }
+
+        .line{
+            opacity: 20%;
+        }
+        
+    }
+
+    &__naming{
+        font-weight: 500;
+        @include fontSize(28);
+        line-height: 120%;   
+    }
+
+    &__short{
+        @include fontSize(18);
+        line-height: 130%;
+    }
+
+    &__desc{
+        @include flexColumn();
+        @include gap(8);
+        @include height(223);
+        overflow-y: scroll ;
+        @include fontSize(20);
+
+        &__head{
+            font-family: "Poiret One", sans-serif;
+            @include fontSize(28);
+            line-height: 120%;
+        }
+    }
+
+    &__income{
+        @include flexSpace();
+        align-items: flex-end;
+
+        button{
+            @include height(64);
+            @include width(307);
+        }
+    }
+
+    &__price{
+        @include flexColumn();
+        @include gap(8);
+        @include fontSize(24);
+        
+
+        p:last-child{
+            font-family: "Poiret One", sans-serif;
+            @include fontSize(28);
+        }
+    }
+}
+
+
+/*  Стили для классов-блоков с содержимым   */
 .lined{
     text-decoration: underline;
 }
 
-.transparant{
-    background: rgba(117, 117, 117, .5);
-    color: rgb(245,229,213);
-    border: 1px solid rgb(245,229,213);
-}
-
-.transparant:hover{
-    background: rgb(110,90,65);
-}
-
-/*    Отступы    */
-header > *,
-article > *,
-footer > *{
-    margin: 0px 8%;
-    padding: 8px 0;
-}
-
-footer > *{
-    margin-top: 32px;
-}
-
-header{
-    background: rgb(18,30,42);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-.w_blocks{
-    padding-bottom: 0;
-    align-items: stretch;
-}
-
-.w_blocks > li{
-    width: 24%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: white;
-    border-top-left-radius: 15px;
-    border-top-right-radius: 15px;
-    padding: 16px;
-}
-
-.w_blocks p{
-    text-align: center;
-    padding: 0 16px;
-    min-height: 64px;
-}
-
-.cards > li{
-    width: 30%;
-}
-
-
-h1,#decoration > p{
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    font-weight: 100;
-    line-height: 2ch;
-}
-
-h1{
-    
-    text-transform: uppercase;
-    padding-top: 50px;
-    font-size: 2.4em;
-    
-}
-
-h3{
-    text-transform: uppercase;
-    padding: 8px 0;
-}
-
-/*   Flex-контейнеры   */
-header > *,
-ul, .container{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 30px;
-}
-
-.button_container{
-    display: flex;
-    align-items: center;
-    margin-bottom: 48px;
-}
-
-
-
-nav{
-    font-size: 0.9em;
-    gap: 48px;
-}
-
-nav > *{
-    margin: 1ch 0;
-}
-
-nav > ul{
-    flex-grow: 1;
-    text-align: center;
-}
-
-
-footer{
-    background: linear-gradient(125deg,rgba(0, 18, 32, 1) 0%, rgba(14, 35, 45, 1) 100%);
-    min-height: 320px;
-    color: rgb(245,229,213);
-}
-
-button,
-input[type="submit"]{
-    border-radius: 32px;
-    padding: 16px 64px;
-    cursor: pointer;
-}
-
-#hat{
-    border-bottom: 1px solid rgb(245,229,213);
-    padding: 16px 0;
-}
-
-.qlayer{
-    width: 60%;
-}
-
-form{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 32%;
-    padding: 16px 24px;
-    background: rgb(245,229,213);
-}
-
-form > h3{
-    text-transform: none;
-    font-size: 1.6em;
-}
-
-form > *:last-child{
-    width: 100%;
-}
-
-.form_wrapp > input{
-    width: 100%;
-}
-
-label{
-    display: block;
-}
-
-label ~ input{
-    width: 100%;
-    padding: 16px;
-    border-radius: 24px;
-    margin-top: 4px;
-}
-
-.form_wrapp:has(input[type="checkbox"]){
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-}
-
-input[type="checkbox"]{
-    height: 3em;
-    width: 3em;
-}
-
-.form_wrapp:has(input[type="checkbox"]) > label{
-    margin-left: 16px;
-}
-
-.questions{
-    padding: 8px 0;
-    width: 100%;
-}
-
-.questions > *{
-    margin: 8px 0;
-}
-
-details{
-    padding: 0 16px;
-    margin-bottom: 8px;
-    font-size: 1.5em;
-    
-}
-
-summary{
-    font-size: 1.05em;
-    color: white;
-    padding: 16px 0;
-    letter-spacing: 1px;
-}
-
-details > p{
-    border-top: 1px solid rgb(245,229,213);
-    padding: 8px 0;
-    margin-top: 4px;
-}
-
 /*Стили для основной страницы*/
 
-#logo > div{
-    font-size: 0.9em;
-    width: 200px;
-}
-
-#m_chapter{
-    position: relative;
-    background-image: url("./public/main.jpg") ;
-
-    background-size: cover;
-}
-
-#m_chapter *{
-    position: relative;
-    z-index: 2;
-}
-
-#m_chapter::before {
-
-	content: '';
-	display: block;
-	width: 100%;
-	height: 100%;
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	background-color:rgba(0, 0, 0, .5);
-
-
-}
-
-#m_chapter > h1{
-    width: 65%;
-    padding-top: 80px;
-    color: rgba(231, 215, 198, 1);
-    font-size: 3em;
-}
-
-.description{
-    color: rgba(231, 215, 198, 1);
-    font-weight: bolder;
-    font-size: 1.4em;
-    margin-top: 6px;
-    margin-bottom: 24px;
-    width: 42%;
-}
-
-#decoration{
-    position: absolute;
-    top: 0;
-    padding: 0;
-
-    right: 20px;
-
-    width: 320px;
-}
-
-#decoration > p{
-    text-align: center;
-    background: rgba(231, 215, 198, 0.726);
-
-    padding: 32px 40px 16px;
-}
-
-#ribbon{
-    width: 20px; 
-    height: 20px; 
-    border-width: 5px 160px 40px;
-    border-style: solid;
-    border-color: rgba(231, 215, 198, 0.726) rgba(231, 215, 198, 0.726) transparent;
-}
-
-.h_layer{
-    width: 49%;
-    display: flex;
-    gap: 24px;
-    flex-wrap: wrap;
-    justify-content: space-between;
-}
-
-.v_layer{
-    width: 49%;
-    aspect-ratio: 1 /1;
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
-    gap: 24px;
-    justify-content: space-between;
-}
-
-.icard{
-    position: relative;
-    width: 46%;
-    aspect-ratio: 1 / 1;
-    background: grey;
-}
-
-.icard > img,
-.images > img{
-    position: absolute;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-
-
-img + .darker{
-    position: absolute;
-    bottom: 0;
-
-    width: 100%;
-    height: 100%;
-
-    background: linear-gradient( 180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
-}
-
-.icard > p{
-    position: absolute;
-    bottom: 0;
-    padding: 8px 16px;
-    color: rgba(231, 215, 198, 1);
-    width: 100%;
-    font-size: 1.3em;
-}
-
-#img1{
-    width: 100%;
-    aspect-ratio: 2 / 1;
-}
-
-#img4{
-    height: 100%;
-}
-
-.smooth{
-    border-radius: 15px;
-}
-
-.bordered{
-    border:rgba(0, 0, 0, 0.1) 1px solid;
-}
-
-#strategy img{
-    width: 50%;
-    aspect-ratio:  5 / 3.5;
-}
-
-.cards > li{
-    display: flex;
-    flex-direction: column;
-}
-
-.cards > li > *:not(:first-child){
-    padding: 8px;
-}
-
-.choose > li{
-    margin: 16px 0px;
-    padding: 8px;
-}
-
-.card_info > li{
-    margin: 8px 0;
-    font-size: 0.6em;
-    padding: 8px 12px;
-}
-
-.flex_distance{
-    justify-content: left;
-    gap: 8px;
-}
-
-.info_box{
-    align-items: stretch;
-}
-
-.info_box > li{
-    background: rgba(112, 112, 112, 0.5);
-    width: 24%;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    color: white;
-    gap: 20px;
-}
-
-.info_box > li > div:not(:first-of-type){
-    font-size: 1.6em;
-}
-
-.info_box > li > .column{
-    gap: 8px;
-}
-
-.images{
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-}
-
-h4{
-    height: 3em;
-    font-size: 1.4em;
-    overflow-wrap: normal;
-}
-
-h5{
-    font-size: 1.6em;
-}
-
-.cards button{
-    width: auto;
-    margin: 16px 5px;
-    padding: 16px !important;
-}
-
-.more{
-    width: 36%;
-    margin: 16px auto;
-}
-
-.column{
-    display: flex;
-    flex-direction: column;
-    align-content: space-between;
-}
-
-.phone{
-    display: none;
-}
-
-.content{
-    padding: 8px 0px 48px;
-}
-
-.content > *{
-    margin-top: 16px;
-}
-
-#object .content,
-#investition .content{
-    display: flex;
-    flex-direction: column;
-}
-
-#investition button{
-    flex-grow: 0;
-    align-self: center;
-}
-
-#questions .container{
-    align-items: start;
-}
-
-#nav_card{
-    flex-wrap: wrap;
-    max-height: 200px;
-}
-
-#nav_card a{
-    font-size: 1.2em;
-    margin: 16px 0;
-    margin-right: 64px;
-}
-
-#policy{
-    gap: 24px;
-}
-
-#policy > a{
-    align-self: flex-end;
-}
-
-#end{
-    border-top: 1px solid rgba(145, 145, 145, 0.3);
-    padding-top: 24px;
-    padding-bottom: 48px;
-
-    margin-top: 0;
-    margin-bottom: 0;
-}
 
 /*   Телефонные элементы*/
-#menu_ham{
-    height: 40px;
-    width: 40px;
-    padding: 8px;
-}
+
+
+ /* Style span tag */

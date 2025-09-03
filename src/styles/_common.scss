@@ -1,4 +1,12 @@
+@import '_mixins';
+@import '_vars';
+
 // ==================== Основные стили =====================
+
+*{
+    text-underline-offset: 25%;
+    text-decoration-skip-ink: none;
+}
 
 html {
     scroll-behavior: smooth;
@@ -7,12 +15,15 @@ html {
 }
 
 body {
+    position: relative;
     background-color: #FFFFFF;
     font-variant-numeric: lining-nums;
     //font-family: Century-Gothic;
     //color: $black;
-    height: 100%;
+    color: $blue;
 }
+
+
 
 main {
   
@@ -22,14 +33,31 @@ section {
 
 }
 
+a{
+    cursor: pointer;
+}
+
 img {
     pointer-events: none;
+
+}
+
+label{
+    display: block;
 }
 
 .container {
     max-width: var(--container-width);
     width: 81.25vw;
     margin: 0 auto;
+}
+
+ol{
+    padding-left: 2ch;
+
+    p{
+        margin-left: -2ch;
+    }
 }
 
 

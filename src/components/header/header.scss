@@ -1,0 +1,170 @@
+@import '../../styles/vars';
+@import '../../styles/mixins';
+
+.download{
+
+    > img{
+        @include height(23);
+        @include width(23);
+    }
+
+    > p{
+        text-align: center;
+        font-family: "Poiret One", sans-serif;
+    }
+    
+    @include borderRadius(16);
+    @include flexbox();
+    @include gap(8);
+    justify-content: center;
+    
+    @include padding(14, 32, 14, 32);
+
+    color: $elphBone;
+    border: adaptive(1) solid $elphBone;
+}
+
+.logo{
+    @include flexbox();
+    @include gap(16);
+    align-items: center;
+
+    img{
+        @include width(36);
+        @include height(24);
+    }
+
+    &__name{
+        @include flexbox();
+        @include gap(16);
+        border-left: adaptive(1) solid $elphBone;
+        opacity: 70%;
+        @include paddingLeft(16);
+
+        > p{
+            @include width(191);
+            @include fontSize(18);
+            
+            
+            font-weight: 300;
+        }
+    }
+}
+
+.header{
+
+    a{
+        cursor: pointer;
+    }
+    
+
+    @include fontSize(20);
+
+    .content{
+        @include paddingTop(16);
+        @include paddingBottom(16);
+        @include gap(12);
+
+        > *{
+            width: 100%;
+        }
+    }
+
+    background: $blue;
+    color: white;
+
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    
+
+    &__hat{
+
+        
+
+        &__telegram{
+            @include flexbox();
+            align-items: center;
+
+            @include gap(8);
+
+            img{
+                @include height(39);
+                @include width(39);
+            }
+
+            &__text{
+                @include flexColumn();
+                @include gap(2);
+                letter-spacing: -2%;
+
+                > p:first-of-type{
+                    @include fontSize(18);
+                    @include lineHeight(19);
+                }
+
+                > p:last-of-type{
+                    @include fontSize(12);
+                }
+            }
+        }
+
+        &__work{
+            @include flexColumn();
+            @include gap(4);
+
+            &__time{
+                @include flexbox();
+                @include gap(4);
+                justify-content: right;
+                align-items: center;
+
+                font-weight: 500;
+                @include fontSize(14);
+            }
+
+            &__circle{
+                @include width(8);
+                @include height(8);
+                border-radius: 100%;
+                background: $goldGrad;
+            }
+
+            a {
+                @include flexbox();
+                @include gap(8);
+
+                > img{
+                    @include height(24);
+                    @include width(24);
+                }
+
+                > p{
+                    font-family: 'Poiret One', sans-serif;
+                    text-decoration: underline;
+                    
+                }
+            }
+        }
+    }
+
+    &__navigation{
+
+        nav{
+            ul{
+                @include gap(104);
+
+                a{
+                    translate: .35s;
+
+                    &:hover{
+                        color: $elphBone;
+                        text-decoration: underline;
+                    }
+                }
+            }
+        }
+
+    }
+}
